@@ -1,0 +1,6 @@
+src/
+tests/
+examples/
+coverage/
+.vscode/
+.env
