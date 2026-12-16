@@ -17,7 +17,7 @@ import { Observable } from 'rxjs';
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
             </svg>
           </div>
-          <span>ApexStore</span>
+          <span>Vengadesan Store</span>
         </a>
 
         <nav class="flex items-center space-x-6 text-sm font-medium">

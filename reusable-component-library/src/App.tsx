@@ -52,7 +52,7 @@ function LibraryShowcase() {
             <Layers className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-white">Apex Design System</h1>
+            <h1 className="text-xl font-bold text-white">Vengadesan Design System</h1>
             <p className="text-xs text-slate-400">Project 3 • Reusable UI Component Library</p>
           </div>
         </div>
