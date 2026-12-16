@@ -15,13 +15,13 @@ import { Observable } from 'rxjs';
 
       <div *ngIf="(cartItems$ | async) as items">
         <div *ngIf="items.length > 0; else emptyCart" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Cart Item List */}
+          <!-- Cart Item List -->
           <div class="md:col-span-2 space-y-4">
             <div *ngFor="let item of items" class="bg-slate-900 p-4 rounded-xl border border-slate-800 flex gap-4 items-center">
               <img [src]="item.product.image" [alt]="item.product.name" class="w-20 h-20 object-cover rounded-lg bg-slate-950">
               <div class="flex-1 min-w-0">
                 <h3 class="font-bold text-white text-sm truncate">{{ item.product.name }}</h3>
-                <p class="text-xs text-slate-400 mt-1">\${{ item.product.price.toFixed(2) }} each</p>
+                <p class="text-xs text-slate-400 mt-1">{{ '$' }}{{ item.product.price.toFixed(2) }} each</p>
                 
                 <div class="flex items-center space-x-3 mt-3">
                   <button (click)="updateQuantity(item.product.id, item.quantity - 1)" class="w-6 h-6 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 flex items-center justify-center text-xs font-bold">-</button>
@@ -31,19 +31,19 @@ import { Observable } from 'rxjs';
               </div>
 
               <div class="text-right">
-                <p class="font-bold text-white text-sm">\${{ (item.product.price * item.quantity).toFixed(2) }}</p>
+                <p class="font-bold text-white text-sm">{{ '$' }}{{ (item.product.price * item.quantity).toFixed(2) }}</p>
                 <button (click)="removeItem(item.product.id)" class="text-xs text-red-400 hover:underline mt-2 block">Remove</button>
               </div>
             </div>
           </div>
 
-          {/* Cart Summary */}
+          <!-- Cart Summary -->
           <div class="bg-slate-900 p-6 rounded-xl border border-slate-800 space-y-4 h-fit">
             <h3 class="font-bold text-lg text-white border-b border-slate-800 pb-3">Order Summary</h3>
             <div class="space-y-2 text-sm">
               <div class="flex justify-between text-slate-400">
                 <span>Subtotal</span>
-                <span class="text-white font-medium">\${{ (subtotal$ | async)?.toFixed(2) }}</span>
+                <span class="text-white font-medium">{{ '$' }}{{ (subtotal$ | async)?.toFixed(2) }}</span>
               </div>
               <div class="flex justify-between text-slate-400">
                 <span>Estimated Shipping</span>
@@ -53,7 +53,7 @@ import { Observable } from 'rxjs';
 
             <div class="border-t border-slate-800 pt-3 flex justify-between font-extrabold text-lg text-white">
               <span>Total</span>
-              <span>\${{ (subtotal$ | async)?.toFixed(2) }}</span>
+              <span>{{ '$' }}{{ (subtotal$ | async)?.toFixed(2) }}</span>
             </div>
 
             <a 

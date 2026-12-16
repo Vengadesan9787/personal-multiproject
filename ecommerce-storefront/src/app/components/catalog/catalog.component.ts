@@ -13,7 +13,7 @@ import { Observable } from 'rxjs';
   imports: [CommonModule, RouterModule, FormsModule],
   template: `
     <div class="space-y-6">
-      {/* Banner */}
+      <!-- Banner -->
       <div class="bg-gradient-to-r from-blue-900 to-indigo-900 p-8 rounded-2xl border border-blue-800/50 flex flex-col md:flex-row items-center justify-between gap-6">
         <div>
           <span class="text-xs font-semibold uppercase tracking-wider text-blue-400">Enterprise Hardware</span>
@@ -22,7 +22,7 @@ import { Observable } from 'rxjs';
         </div>
       </div>
 
-      {/* Filter & Search Bar */}
+      <!-- Filter & Search Bar -->
       <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 flex flex-col md:flex-row gap-4 justify-between items-center">
         <div class="w-full md:w-80">
           <input 
@@ -59,7 +59,7 @@ import { Observable } from 'rxjs';
         </div>
       </div>
 
-      {/* Product Grid */}
+      <!-- Product Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <div *ngFor="let product of products$ | async" class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden hover:border-slate-700 transition flex flex-col">
           <img [src]="product.image" [alt]="product.name" class="h-48 w-full object-cover bg-slate-950">
@@ -74,7 +74,7 @@ import { Observable } from 'rxjs';
             </div>
 
             <div class="flex items-center justify-between pt-4 border-t border-slate-800">
-              <span class="text-xl font-extrabold text-white">\${{ product.price.toFixed(2) }}</span>
+              <span class="text-xl font-extrabold text-white">{{ '$' }}{{ product.price.toFixed(2) }}</span>
               <button 
                 (click)="addToCart(product)"
                 [disabled]="!product.inStock"
