@@ -1,11 +1,18 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Button } from './components/Button/Button';
 import { Input } from './components/Input/Input';
 import { Modal } from './components/Modal/Modal';
 import { Dropdown, DropdownOption } from './components/Dropdown/Dropdown';
 import { Table } from './components/Table/Table';
 import { ToggleSwitch } from './components/FormControl/ToggleSwitch';
-import { Layers, CheckCircle2, Shield } from 'lucide-react';
+import { Layers } from 'lucide-react';
+import { ToastProvider, useToast } from './components/Toast/Toast';
+import { Tabs } from './components/Tabs/Tabs';
+import { Tooltip } from './components/Tooltip/Tooltip';
+import { Pagination } from './components/Pagination/Pagination';
+import { SearchableSelect } from './components/SearchableSelect/SearchableSelect';
+import { DatePicker } from './components/DatePicker/DatePicker';
+import { Drawer } from './components/Drawer/Drawer';
 
 interface MockRow {
   id: string;
@@ -14,11 +21,16 @@ interface MockRow {
   status: string;
 }
 
-export default function App() {
+function LibraryShowcase() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [selectedDropdown, setSelectedDropdown] = useState<DropdownOption | undefined>();
+  const [selectedRole, setSelectedRole] = useState('');
+  const [activeTab, setActiveTab] = useState('overview');
+  const [currentPage, setCurrentPage] = useState(2);
   const [toggleActive, setToggleActive] = useState(true);
   const [inputValue, setInputValue] = useState('');
+  const { notify } = useToast();
 
   const dropdownOptions: DropdownOption[] = [
     { label: 'Senior Frontend Architect', value: 'fe-lead' },
@@ -125,6 +137,66 @@ export default function App() {
             ]}
           />
         </section>
+
+        <section className="bg-slate-900 p-6 rounded-xl border border-slate-800 space-y-4">
+          <h2 className="text-lg font-bold text-white border-b border-slate-800 pb-2">5. Enterprise Components</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-4">
+              <p className="text-xs font-semibold uppercase text-slate-400">Notifications</p>
+              <div className="flex flex-wrap gap-2">
+                <Button onClick={() => notify({ title: 'Changes saved', description: 'Your workspace settings are up to date.', variant: 'success' })}>
+                  Show success
+                </Button>
+                <Button variant="danger" onClick={() => notify({ title: 'Action failed', description: 'Please retry the request.', variant: 'error' })}>
+                  Show error
+                </Button>
+              </div>
+            </div>
+            <div className="space-y-4">
+              <p className="text-xs font-semibold uppercase text-slate-400">Tooltip and side panel</p>
+              <div className="flex flex-wrap items-center gap-4">
+                <Tooltip content="Additional details about this action">
+                  <Button variant="secondary">Hover or focus me</Button>
+                </Tooltip>
+                <Button onClick={() => setIsDrawerOpen(true)}>Open drawer</Button>
+              </div>
+            </div>
+            <div className="space-y-4">
+              <p className="text-xs font-semibold uppercase text-slate-400">Searchable select</p>
+              <SearchableSelect
+                label="Assign role"
+                value={selectedRole}
+                onChange={setSelectedRole}
+                options={[
+                  { label: 'Platform Administrator', value: 'admin' },
+                  { label: 'Operations Analyst', value: 'analyst' },
+                  { label: 'Read-only Auditor', value: 'auditor' }
+                ]}
+              />
+            </div>
+            <div className="space-y-4">
+              <p className="text-xs font-semibold uppercase text-slate-400">Date picker</p>
+              <DatePicker label="Review date" helperText="Choose a date for the next review." />
+            </div>
+          </div>
+          <div className="space-y-3">
+            <p className="text-xs font-semibold uppercase text-slate-400">Tabs</p>
+            <Tabs
+              label="Workspace sections"
+              value={activeTab}
+              onChange={setActiveTab}
+              items={[
+                { id: 'overview', label: 'Overview', content: <p className="text-sm text-slate-300">Review team activity and workspace health.</p> },
+                { id: 'members', label: 'Members', content: <p className="text-sm text-slate-300">Manage team access and role assignments.</p> },
+                { id: 'audit', label: 'Audit log', content: <p className="text-sm text-slate-300">Inspect recent administrative events.</p> }
+              ]}
+            />
+          </div>
+          <div className="space-y-3">
+            <p className="text-xs font-semibold uppercase text-slate-400">Pagination</p>
+            <Pagination page={currentPage} pageCount={5} onPageChange={setCurrentPage} />
+          </div>
+        </section>
       </main>
 
       <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} title="Confirmation Overlay">
@@ -136,6 +208,17 @@ export default function App() {
           </div>
         </div>
       </Modal>
+      <Drawer isOpen={isDrawerOpen} onClose={() => setIsDrawerOpen(false)} title="Workspace details">
+        <p className="text-sm text-slate-300">Review settings and context in a dismissible side panel.</p>
+      </Drawer>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ToastProvider>
+      <LibraryShowcase />
+    </ToastProvider>
   );
 }
